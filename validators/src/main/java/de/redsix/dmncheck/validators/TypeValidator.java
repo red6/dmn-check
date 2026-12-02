@@ -71,7 +71,9 @@ public abstract class TypeValidator<T extends ModelElementInstance> extends Simp
     private Optional<ValidationResult.Builder.ElementStep> typecheckExpression(
             final Expression expression, final FeelTypecheck.Context context, final ExpressionType expectedType) {
         return FeelParser.parse(expression)
-                .bind(feelExpression -> FeelTypecheck.typecheck(context, feelExpression))
+                .bind(feelExpression -> FeelTypecheck.typecheck(context, feelExpression)
+                        // an entry using ? is a boolean test of the input, so its type need not match the input's
+                        .map(type -> feelExpression.containsVariable("?") ? new ExpressionType.TOP() : type))
                 .map(type -> {
                     if (type.isSubtypeOf(new ExpressionType.STRING())
                             && extractClassName(expectedType).isPresent()) {
