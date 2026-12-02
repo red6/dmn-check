@@ -1,8 +1,9 @@
-## 1.6.0 (unreleased)
+## 1.5.1 (2026-12-02)
 
 Bug fixes:
 
  - Camunda Modeler plugin: enable the plugin in the plugins menu, replace outdated badges after every change and report an unreachable validation server (#405)
+ - Accept `date(...)` and `date and time(...)` on string inputs and input entries such as `date(?) >= date("2026-01-01")` on string columns
 
 ## 1.5.0 (2026-11-09)
 
