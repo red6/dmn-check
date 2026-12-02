@@ -126,9 +126,9 @@ public final class FeelTypecheck {
             case DATE, DATE_AND_TIME -> check(
                 types.size() == 1,
                 "Operator " + operator + " exactly one argument, but got " + types)
-                .or(() -> check(types.stream().allMatch(type -> new DATE().equals(type)),
-                    "Operator " + operator + " expects date but got " + types))
-                .orElse(new Right<>(types.getFirst()));
+                .or(() -> check(types.stream().allMatch(type -> new DATE().equals(type) || new STRING().equals(type) || new TOP().equals(type)),
+                    "Operator " + operator + " expects date or string but got " + types))
+                .orElse(new Right<>(new DATE()));
         };
     }
 

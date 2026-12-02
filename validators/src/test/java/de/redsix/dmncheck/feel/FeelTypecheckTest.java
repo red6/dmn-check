@@ -1,9 +1,11 @@
 package de.redsix.dmncheck.feel;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.redsix.dmncheck.feel.ExpressionType.DATE;
 import de.redsix.dmncheck.feel.ExpressionType.INTEGER;
+import de.redsix.dmncheck.feel.ExpressionType.STRING;
 import de.redsix.dmncheck.result.ValidationResult;
 import de.redsix.dmncheck.util.Either;
 import java.util.Collections;
@@ -85,6 +87,28 @@ class FeelTypecheckTest {
         final Either<ValidationResult.Builder.ElementStep, ExpressionType> type = FeelTypecheck.typecheck(context, expression);
 
         assertEquals(new Either.Right<>(new ExpressionType.DATE()), type);
+    }
+
+    @Test
+    void dateConvertsStringToDate() {
+        final FeelExpression expression = FeelParser.PARSER.parse("date(?) >= date(\"2015-11-30\")");
+        final FeelTypecheck.Context context = new FeelTypecheck.Context();
+        context.put("validFrom", new STRING());
+
+        final Either<ValidationResult.Builder.ElementStep, ExpressionType> type = FeelTypecheck.typecheck(context, expression);
+
+        assertEquals(new Either.Right<>(new ExpressionType.DATE()), type);
+    }
+
+    @Test
+    void dateRejectsInteger() {
+        final FeelExpression expression = FeelParser.PARSER.parse("date(?) >= date(\"2015-11-30\")");
+        final FeelTypecheck.Context context = new FeelTypecheck.Context();
+        context.put("x", new INTEGER());
+
+        final Either<ValidationResult.Builder.ElementStep, ExpressionType> type = FeelTypecheck.typecheck(context, expression);
+
+        assertTrue(type instanceof Either.Left);
     }
 
     @Test
