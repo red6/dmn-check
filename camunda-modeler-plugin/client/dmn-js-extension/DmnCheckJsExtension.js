@@ -4,20 +4,25 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
 
     const messages = document.createElement("div");
     messages.classList.add('message-box');
-    messages.id = "message-box";
     messages.style.display = "none";
     canvas.getContainer().parentNode.appendChild(messages);
+
+    // Only the response to the latest request is shown, older ones may arrive later and would be outdated
+    let latestRequest = 0;
+    let timer;
 
     eventBus.on('import.done', function() {
         validate();
     });
 
-
+    // A single edit fires several change events, so wait until editing pauses
     eventBus.on('elements.changed', function() {
-        validate();
+        clearTimeout(timer);
+        timer = setTimeout(validate, 300);
     });
 
     function validate() {
+        const request = ++latestRequest;
         moddle.toXML(drd._definitions, {}).then((result) => {
             log("Start validation.");
 
@@ -25,12 +30,22 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
                 method: "POST",
                 body: result.xml
             });
-        }).then(res => res.json()).then(results => {
+        }).then(res => {
+            if (!res.ok) {
+                throw new Error("HTTP " + res.status);
+            }
+            return res.json();
+        }).then(results => {
             log("Validation finished:", results);
-            showResults(results.items);
+            if (request === latestRequest) {
+                showResults(results.items);
+            }
         }).catch(error => {
             log("Validation failed:", error);
-            showResults([{ message: "dmn-check server not reachable at " + SERVER_URL + " (" + error.message + ")" }]);
+            if (request !== latestRequest) {
+                return;
+            }
+            showResults([{ message: "dmn-check validation via " + SERVER_URL + " failed (" + error.message + ")" }]);
         });
     }
 
