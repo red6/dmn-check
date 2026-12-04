@@ -1,9 +1,9 @@
 import { createMessageBox, createValidation, reportProblems, severityOf } from './validation';
 
-function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, canvas, editorActions, selection) {
+function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas, editorActions, selection) {
 
     const showMessages = createMessageBox(canvas.getContainer().parentNode);
-    const scheduleValidation = createValidation(eventBus, moddle, () => drd._definitions, showResults);
+    const scheduleValidation = createValidation(eventBus, moddle, getDefinitions, showResults);
 
     eventBus.on(['import.done', 'elements.changed'], scheduleValidation);
 
@@ -50,7 +50,12 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
         });
 
         showMessages(unmapped);
-        reportProblems(canvas.getContainer(), drd._definitions, items);
+        reportProblems(canvas.getContainer(), getDefinitions(), items);
+    }
+
+    // The diagram is imported with the definitions as its root, there is no public API of the DRD viewer for them
+    function getDefinitions() {
+        return canvas.getRootElement().businessObject;
     }
 
     function capitalize(text) {
@@ -59,7 +64,7 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
 }
 
 DmnCheckJsExtension.$inject = [
-    'eventBus', 'drd', 'elementRegistry', 'moddle', 'overlays', 'canvas', 'editorActions', 'selection'
+    'eventBus', 'elementRegistry', 'moddle', 'overlays', 'canvas', 'editorActions', 'selection'
 ];
 
 export default DmnCheckJsExtension;
