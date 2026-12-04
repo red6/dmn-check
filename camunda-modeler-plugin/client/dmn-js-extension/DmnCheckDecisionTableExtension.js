@@ -68,8 +68,8 @@ function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer, edito
                 + scope + ' th[data-col-id="' + CSS.escape(id) + '"] { box-shadow: inset 0 0 0 3px ' + color + '; }';
         }).join('\n');
 
-        showMessages(messages);
-        reportProblems(container, getDecision().$parent, items);
+        // The Problems panel lists all results, so the message box is only needed if the panel is not available
+        showMessages(reportProblems(container, getDecision().$parent, items) ? [] : messages);
     }
 }
 

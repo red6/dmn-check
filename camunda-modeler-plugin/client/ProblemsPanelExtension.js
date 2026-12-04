@@ -12,7 +12,13 @@ export default function ProblemsPanelExtension({ _getFromApp }) {
 
             // Results can only be assigned to the active tab, as the views of other tabs are hidden
             if (container.offsetParent !== null) {
-                _getFromApp('setLintingState')(_getFromApp('state').activeTab, reports);
+                try {
+                    _getFromApp('setLintingState')(_getFromApp('state').activeTab, reports);
+                    event.detail.shown = true;
+                } catch (error) {
+                    // The internal API may change with any update, the plugin then falls back to its message box
+                    console.error('[dmn-check] Cannot show results in the Problems panel', error);
+                }
             }
         }
 

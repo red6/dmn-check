@@ -112,15 +112,17 @@ function log(...args) {
 
 /**
  * Passes the results to the Problems panel of the Camunda Modeler, see ProblemsPanelExtension. The container tells which
- * tab the results belong to.
+ * tab the results belong to. Returns whether the Problems panel shows the results.
  */
 export function reportProblems(container, definitions, items) {
-    window.dispatchEvent(new CustomEvent('dmn-check.problems', {
-        detail: {
-            container,
-            reports: items.map(result => toReport(definitions, result))
-        }
-    }));
+    const detail = {
+        container,
+        reports: items.map(result => toReport(definitions, result)),
+        shown: false
+    };
+    // Listeners are called synchronously, so they can set shown
+    window.dispatchEvent(new CustomEvent('dmn-check.problems', { detail }));
+    return detail.shown;
 }
 
 function toReport(definitions, result) {

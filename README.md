@@ -107,11 +107,11 @@ might not work for different DMN implementations.
 
 The plugin shows warnings and errors as badges on the elements of the decision requirements diagram (DRD) in the
 [Camunda Modeler](https://camunda.com/products/modeler/). Each element gets one badge, showing the number of messages
-if there are several. Hover over a badge to see its messages. Errors that cannot be attached to an element of the DRD
-are shown in the bottom left corner. In the decision table view, the numbers of rules
-with findings are highlighted (hover over them to see the messages) and findings for columns and the whole table are
-shown below the table. All findings are also listed in the Problems panel of the Camunda Modeler, with links to their
-documentation. Clicking a finding there selects its element in the DRD.
+if there are several. Hover over a badge to see its messages. In the decision table view, the numbers of rules with
+findings are highlighted (hover over them to see the messages) and columns with findings are outlined. All findings are
+listed in the Problems panel of the Camunda Modeler, with links to their documentation. Clicking a finding there
+selects its element in the DRD. Should the Problems panel not be available, findings that cannot be shown on an element
+are shown in the bottom left corner instead.
 
 1. Build the plugin by running `npm install && npm run bundle` in `camunda-modeler-plugin`.
 2. Copy the `camunda-modeler-plugin` folder into `resources/plugins` of your Camunda Modeler and restart it.

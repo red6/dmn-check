@@ -51,8 +51,8 @@ function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas
             });
         });
 
-        showMessages(unmapped);
-        reportProblems(canvas.getContainer(), getDefinitions(), items);
+        // The Problems panel lists all results, so the message box is only needed if the panel is not available
+        showMessages(reportProblems(canvas.getContainer(), getDefinitions(), items) ? [] : unmapped);
     }
 
     // The diagram is imported with the definitions as its root, there is no public API of the DRD viewer for them
