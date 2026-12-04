@@ -107,7 +107,9 @@ might not work for different DMN implementations.
 
 The plugin shows warnings and errors as badges on the elements of the decision requirements diagram (DRD) in the
 [Camunda Modeler](https://camunda.com/products/modeler/). Hover over a badge to see the message. Errors that cannot be
-attached to an element of the DRD are shown in the bottom left corner. The decision table view is not supported yet.
+attached to an element of the DRD are shown in the bottom left corner. In the decision table view, the numbers of rules
+with findings are highlighted (hover over them to see the messages) and findings for columns and the whole table are
+shown below the table.
 
 1. Build the plugin by running `npm install && npm run bundle` in `camunda-modeler-plugin`.
 2. Copy the `camunda-modeler-plugin` folder into `resources/plugins` of your Camunda Modeler and restart it.

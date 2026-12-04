@@ -2,6 +2,7 @@ import {
   registerDmnJSPlugin,
 } from 'camunda-modeler-plugin-helpers';
 
-import DmnExtensionModule from './dmn-js-extension';
+import { DecisionTableModule, DrdModule } from './dmn-js-extension';
 
-registerDmnJSPlugin(DmnExtensionModule, 'drd');
+registerDmnJSPlugin(DrdModule, 'drd');
+registerDmnJSPlugin(DecisionTableModule, 'decisionTable');

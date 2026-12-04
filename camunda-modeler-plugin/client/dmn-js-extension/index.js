@@ -1,6 +1,12 @@
-import DmnCheckPlugin from './DmnCheckJsExtension';
+import DmnCheckJsExtension from './DmnCheckJsExtension';
+import DmnCheckDecisionTableExtension from './DmnCheckDecisionTableExtension';
 
-export default {
+export const DrdModule = {
     __init__: [ 'dmnCheckPlugin' ],
-    dmnCheckPlugin: [ 'type', DmnCheckPlugin ]
+    dmnCheckPlugin: [ 'type', DmnCheckJsExtension ]
+};
+
+export const DecisionTableModule = {
+    __init__: [ 'dmnCheckPlugin' ],
+    dmnCheckPlugin: [ 'type', DmnCheckDecisionTableExtension ]
 };

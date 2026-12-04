@@ -6,6 +6,10 @@ Breaking changes:
    need to import `org.operaton.bpm.model` instead of `org.camunda.bpm.model`. DMN files using the `camunda` namespace
    are still supported.
 
+Features:
+
+ - Camunda Modeler plugin: show findings in the decision table view
+
 Bug fixes:
 
  - Camunda Modeler plugin: enable the plugin in the plugins menu, replace outdated badges after every change and report an unreachable validation server (#405)
