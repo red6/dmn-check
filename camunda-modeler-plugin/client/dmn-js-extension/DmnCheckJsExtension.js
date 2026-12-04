@@ -11,12 +11,8 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
     let latestRequest = 0;
     let timer;
 
-    eventBus.on('import.done', function() {
-        validate();
-    });
-
-    // A single edit fires several change events, so wait until editing pauses
-    eventBus.on('elements.changed', function() {
+    // A single edit fires several change events and a new diagram is imported twice, so wait until things settle
+    eventBus.on(['import.done', 'elements.changed'], function() {
         clearTimeout(timer);
         timer = setTimeout(validate, 300);
     });
