@@ -9,6 +9,7 @@ Breaking changes:
 Features:
 
  - Camunda Modeler plugin: show findings in the decision table view
+ - Camunda Modeler plugin: list findings in the Problems panel
  - Refer to other rules by their number in the decision table instead of their id, e.g. "Rule is shadowed by rule 1"
 
 Bug fixes:

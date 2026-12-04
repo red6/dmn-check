@@ -81,3 +81,34 @@ export function createMessageBox(parent) {
 function log(...args) {
     console.log('[dmn-check]', ...args);
 }
+
+/**
+ * Passes the results to the Problems panel of the Camunda Modeler, see ProblemsPanelExtension. The container tells which
+ * tab the results belong to.
+ */
+export function reportProblems(container, definitions, items) {
+    window.dispatchEvent(new CustomEvent('dmn-check.problems', {
+        detail: {
+            container,
+            reports: items.map(result => toReport(definitions, result))
+        }
+    }));
+}
+
+function toReport(definitions, result) {
+    // Results for the whole file, e.g. about the requirement graph, belong to the definitions
+    const element = result.id === definitions.id
+        ? definitions
+        : (definitions.drgElement || []).find(drgElement => drgElement.id === result.drgElementId);
+    const rules = element && element.decisionLogic && element.decisionLogic.rule || [];
+    const ruleIndex = rules.findIndex(rule => rule.id === result.id);
+
+    return {
+        // Used to select the element when the report is clicked
+        id: result.drgElementId,
+        name: (element ? element.name || element.id : 'dmn-check') + (ruleIndex >= 0 ? ', rule ' + (ruleIndex + 1) : ''),
+        message: result.message,
+        category: severityOf(result) === 'error' ? 'error' : 'warn',
+        meta: result.documentation ? { documentation: { url: result.documentation } } : {}
+    };
+}

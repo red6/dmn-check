@@ -1,8 +1,8 @@
-import { createMessageBox, createValidation, severityOf } from './validation';
+import { createMessageBox, createValidation, reportProblems, severityOf } from './validation';
 
 let tableCount = 0;
 
-function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer) {
+function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer, editorActions) {
 
     const container = renderer.getContainer();
     // Highlighting is done with CSS, as the table re-renders its cells. The rules are scoped to this table, because
@@ -19,6 +19,10 @@ function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer) {
     let findings = {};
 
     eventBus.on(['import.render.complete', 'elements.changed'], scheduleValidation);
+
+    // The Camunda Modeler fails on clicks on reports in the Problems panel without this action. Elements can only be
+    // selected in the DRD.
+    editorActions.register('showLintError', () => {});
 
     container.addEventListener('mouseover', event => {
         const ruleIndex = event.target.closest('td.rule-index[data-row-id]');
@@ -64,9 +68,10 @@ function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer) {
         }).join('\n');
 
         showMessages(messages);
+        reportProblems(container, getDecision().$parent, items);
     }
 }
 
-DmnCheckDecisionTableExtension.$inject = ['eventBus', 'sheet', 'moddle', 'renderer'];
+DmnCheckDecisionTableExtension.$inject = ['eventBus', 'sheet', 'moddle', 'renderer', 'editorActions'];
 
 export default DmnCheckDecisionTableExtension;

@@ -1,11 +1,20 @@
-import { createMessageBox, createValidation, severityOf } from './validation';
+import { createMessageBox, createValidation, reportProblems, severityOf } from './validation';
 
-function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, canvas) {
+function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, canvas, editorActions, selection) {
 
     const showMessages = createMessageBox(canvas.getContainer().parentNode);
     const scheduleValidation = createValidation(moddle, () => drd._definitions, showResults);
 
     eventBus.on(['import.done', 'elements.changed'], scheduleValidation);
+
+    // Triggered by the Camunda Modeler when a report in the Problems panel is clicked
+    editorActions.register('showLintError', report => {
+        const shape = elementRegistry.get(report.id);
+        if (shape) {
+            selection.select(shape);
+            canvas.scrollToElement(shape);
+        }
+    });
 
     function showResults(items) {
         const resultsPerElement = {};
@@ -41,6 +50,7 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
         });
 
         showMessages(unmapped);
+        reportProblems(canvas.getContainer(), drd._definitions, items);
     }
 
     function capitalize(text) {
@@ -48,6 +58,8 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
     }
 }
 
-DmnCheckJsExtension.$inject = ['eventBus', 'drd', 'elementRegistry', 'moddle', 'overlays', 'canvas'];
+DmnCheckJsExtension.$inject = [
+    'eventBus', 'drd', 'elementRegistry', 'moddle', 'overlays', 'canvas', 'editorActions', 'selection'
+];
 
 export default DmnCheckJsExtension;
