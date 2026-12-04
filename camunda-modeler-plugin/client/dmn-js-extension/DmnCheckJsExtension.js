@@ -8,37 +8,43 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
     eventBus.on(['import.done', 'elements.changed'], scheduleValidation);
 
     function showResults(items) {
-        const badgeCount = {};
+        const resultsPerElement = {};
         const unmapped = [];
 
         // Results of the previous validation are outdated
         overlays.remove({ type: 'dmn-check' });
 
         items.forEach(result => {
-            const shape = elementRegistry.get(result.drgElementId);
-
-            if (typeof shape !== "undefined") {
-                // Build via DOM: messages contain text from the DMN file and must not be parsed as HTML
-                const badge = document.createElement('div');
-                badge.title = result.message;
-                badge.className = 'badge badge-' + severityOf(result);
-
-                const index = badgeCount[result.drgElementId] || 0;
-                overlays.add(shape, 'dmn-check', {
-                    position: {
-                        bottom: 0,
-                        left: 21 * index
-                    },
-                    html: badge
-                });
-
-                badgeCount[result.drgElementId] = index + 1;
+            if (typeof elementRegistry.get(result.drgElementId) !== "undefined") {
+                (resultsPerElement[result.drgElementId] = resultsPerElement[result.drgElementId] || []).push(result);
             } else {
                 unmapped.push(result);
             }
         });
 
+        Object.entries(resultsPerElement).forEach(([elementId, results]) => {
+            // Build via DOM: messages contain text from the DMN file and must not be parsed as HTML
+            const badge = document.createElement('div');
+            badge.title = results.map(result => capitalize(severityOf(result)) + ': ' + result.message).join('\n');
+            badge.className = 'badge badge-' + (results.some(result => severityOf(result) === 'error') ? 'error' : 'warning');
+            if (results.length > 1) {
+                badge.dataset.count = results.length;
+            }
+
+            overlays.add(elementRegistry.get(elementId), 'dmn-check', {
+                position: {
+                    bottom: 0,
+                    left: 0
+                },
+                html: badge
+            });
+        });
+
         showMessages(unmapped);
+    }
+
+    function capitalize(text) {
+        return text.charAt(0).toUpperCase() + text.slice(1);
     }
 }
 

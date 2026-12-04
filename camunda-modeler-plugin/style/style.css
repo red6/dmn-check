@@ -25,6 +25,13 @@
     background: red;
 }
 
+/* Badges with several messages show their number */
+.badge[data-count]:after {
+    content: attr(data-count);
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
 .message-box {
     position: absolute;
     bottom: 20px;

@@ -106,8 +106,9 @@ might not work for different DMN implementations.
 ## Camunda Modeler Plugin
 
 The plugin shows warnings and errors as badges on the elements of the decision requirements diagram (DRD) in the
-[Camunda Modeler](https://camunda.com/products/modeler/). Hover over a badge to see the message. Errors that cannot be
-attached to an element of the DRD are shown in the bottom left corner. In the decision table view, the numbers of rules
+[Camunda Modeler](https://camunda.com/products/modeler/). Each element gets one badge, showing the number of messages
+if there are several. Hover over a badge to see its messages. Errors that cannot be attached to an element of the DRD
+are shown in the bottom left corner. In the decision table view, the numbers of rules
 with findings are highlighted (hover over them to see the messages) and findings for columns and the whole table are
 shown below the table.
 
