@@ -1,4 +1,4 @@
-import { createMessageBox, createValidation, reportProblems, severityOf } from './validation';
+import { createMessageBox, createValidation, describe, reportProblems, severityOf } from './validation';
 
 let tableCount = 0;
 
@@ -29,7 +29,7 @@ function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer, edito
         const ruleIndex = event.target.closest('td.rule-index[data-row-id]');
         if (ruleIndex) {
             const results = findings[ruleIndex.dataset.rowId];
-            ruleIndex.title = results ? results.map(result => result.message).join('\n') : '';
+            ruleIndex.title = results ? results.map(describe).join('\n') : '';
         }
     });
 

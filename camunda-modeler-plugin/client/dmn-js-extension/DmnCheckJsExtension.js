@@ -1,4 +1,4 @@
-import { createMessageBox, createValidation, reportProblems, severityOf } from './validation';
+import { createMessageBox, createValidation, describe, reportProblems, severityOf } from './validation';
 
 function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas, editorActions, selection) {
 
@@ -34,7 +34,7 @@ function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas
         Object.entries(resultsPerElement).forEach(([elementId, results]) => {
             // Build via DOM: messages contain text from the DMN file and must not be parsed as HTML
             const badge = document.createElement('div');
-            badge.title = results.map(result => capitalize(severityOf(result)) + ': ' + result.message).join('\n');
+            badge.title = results.map(describe).join('\n');
             badge.className = 'badge badge-' + (results.some(result => severityOf(result) === 'error') ? 'error' : 'warning');
             if (results.length > 1) {
                 badge.dataset.count = results.length;
@@ -56,10 +56,6 @@ function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas
     // The diagram is imported with the definitions as its root, there is no public API of the DRD viewer for them
     function getDefinitions() {
         return canvas.getRootElement().businessObject;
-    }
-
-    function capitalize(text) {
-        return text.charAt(0).toUpperCase() + text.slice(1);
     }
 }
 

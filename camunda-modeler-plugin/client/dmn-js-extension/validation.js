@@ -66,6 +66,12 @@ export function severityOf(result) {
     return (result.severity || 'ERROR').toLowerCase();
 }
 
+// Message with its severity, e.g. for tooltips that list the messages of several results
+export function describe(result) {
+    const severity = severityOf(result);
+    return severity.charAt(0).toUpperCase() + severity.slice(1) + ': ' + result.message;
+}
+
 /**
  * Adds a box for messages that cannot be shown on an element and returns a function to replace its messages.
  */
