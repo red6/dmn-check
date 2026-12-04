@@ -53,13 +53,15 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
         messages.replaceChildren();
 
         items.forEach(result => {
+            // Server and connection errors come without a severity
+            const severity = (result.severity || 'ERROR').toLowerCase();
             const shape = elementRegistry.get(result.drgElementId);
 
             if (typeof shape !== "undefined") {
                 // Build via DOM: messages contain text from the DMN file and must not be parsed as HTML
                 const badge = document.createElement('div');
                 badge.title = result.message;
-                badge.className = 'badge badge-' + result.severity.toLowerCase();
+                badge.className = 'badge badge-' + severity;
 
                 const index = badgeCount[result.drgElementId] || 0;
                 overlays.add(shape, 'dmn-check', {
@@ -73,6 +75,7 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
                 badgeCount[result.drgElementId] = index + 1;
             } else {
                 const message = document.createElement('div');
+                message.className = 'message-' + severity;
                 message.textContent = result.message;
                 messages.appendChild(message);
             }

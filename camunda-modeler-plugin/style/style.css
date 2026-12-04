@@ -17,6 +17,7 @@
 }
 
 .badge-warning:after {
+    content:'!';
     background: orange;
 }
 
@@ -29,6 +30,13 @@
     position: absolute;
     bottom: 20px;
     left: 20px;
-    background: red;
     color: white;
+}
+
+.message-warning {
+    background: orange;
+}
+
+.message-error {
+    background: red;
 }
