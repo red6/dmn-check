@@ -1,0 +1,51 @@
+name: Attach the Camunda Modeler plugin to the release
+
+on:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-modeler-plugin:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Java
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build validation server
+        run: mvn package --batch-mode --no-transfer-progress -DskipTests -pl server -am
+
+      - name: Build plugin
+        working-directory: camunda-modeler-plugin
+        run: npm ci && npm run bundle
+
+      # The zip contains a single folder, which users extract into resources/plugins of the Camunda Modeler
+      - name: Package plugin
+        run: |
+          mkdir -p release/dmn-check
+          cp -r camunda-modeler-plugin/index.js camunda-modeler-plugin/menu.js camunda-modeler-plugin/package.json \
+            camunda-modeler-plugin/style camunda-modeler-plugin/dist LICENSE release/dmn-check/
+          (cd release && zip -r "dmn-check-camunda-modeler-plugin-${TAG}.zip" dmn-check)
+          cp server/target/dmn-check-server-*-jar-with-dependencies.jar release/
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+
+      - name: Attach to release
+        run: gh release upload "${TAG}" release/*.zip release/*.jar --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

@@ -113,15 +113,24 @@ listed in the Problems panel of the Camunda Modeler, with links to their documen
 selects its element in the DRD. Should the Problems panel not be available, findings that cannot be shown on an element
 are shown in the bottom left corner instead.
 
-1. Build the plugin by running `npm install && npm run bundle` in `camunda-modeler-plugin`.
-2. Copy the `camunda-modeler-plugin` folder into `resources/plugins` of your Camunda Modeler and restart it.
-3. Build the validation server with `mvn package -pl server -am` and start it with
+Starting with version 1.6.0, the plugin and the validation server are attached to every
+[release](https://github.com/red6/dmn-check/releases).
 
-        java -jar server/target/dmn-check-server-*-jar-with-dependencies.jar
+1. Download `dmn-check-camunda-modeler-plugin-<version>.zip` and extract it into the `resources/plugins` folder of your
+   Camunda Modeler, either next to its executable or in its user data directory (e.g. `~/.config/camunda-modeler` on
+   Linux, `%APPDATA%\camunda-modeler` on Windows, `~/Library/Application Support/camunda-modeler` on macOS). Restart
+   the Camunda Modeler.
+2. Download `dmn-check-server-<version>-jar-with-dependencies.jar` and start it with Java 25 or newer:
+
+        java -jar dmn-check-server-<version>-jar-with-dependencies.jar
 
    The plugin expects the server at `http://localhost:42000`. While the server is not reachable, the plugin retries every
    5 seconds, so the server can also be started after the Camunda Modeler.
-4. Open a DMN file in the Camunda Modeler. The plugin validates the diagram on opening and after every change.
+3. Open a DMN file in the Camunda Modeler. The plugin validates the diagram on opening and after every change.
+
+To build the plugin yourself, run `npm install && npm run bundle` in `camunda-modeler-plugin` and copy the folder into
+`resources/plugins`. Build the validation server with `mvn package -pl server -am`; the jar is then in
+`server/target`.
 
 ## Integrated in dmnmgr
 
