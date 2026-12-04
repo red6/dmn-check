@@ -21,7 +21,7 @@ class OverlappingRuleValidatorTest extends WithDecisionTable {
     @Test
     void overlappingRulesAreReported() {
         final Rule rule = addRule("\"Winter\"", "<= 8");
-        final Rule otherRule = addRule("\"Winter\"", "[5..10]");
+        addRule("\"Winter\"", "[5..10]");
 
         final List<ValidationResult> validationResults = testee.apply(modelInstance);
 
@@ -29,8 +29,7 @@ class OverlappingRuleValidatorTest extends WithDecisionTable {
         final ValidationResult validationResult = validationResults.getFirst();
         assertAll(
                 () -> assertEquals(
-                        "Rule overlaps with rule " + otherRule.getId()
-                                + ", but hit policy UNIQUE requires disjoint rules",
+                        "Rule overlaps with rule 2, but hit policy UNIQUE requires disjoint rules",
                         validationResult.getMessage()),
                 () -> assertEquals(rule, validationResult.getElement()),
                 () -> assertEquals(Severity.ERROR, validationResult.getSeverity()));

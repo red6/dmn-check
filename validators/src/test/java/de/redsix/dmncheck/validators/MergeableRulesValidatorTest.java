@@ -34,7 +34,7 @@ class MergeableRulesValidatorTest extends WithDecisionTable {
 
     @Test
     void shouldProposeToMergeRulesThatDifferInOneInput() {
-        final Rule rule1 = addRule("\"Fall\"", "<= 8", "\"Stew\"");
+        addRule("\"Fall\"", "<= 8", "\"Stew\"");
         addRule("\"Spring\"", "> 8", "\"Steak\"");
         final Rule rule3 = addRule("\"Winter\"", "<= 8", "\"Stew\"");
 
@@ -44,7 +44,7 @@ class MergeableRulesValidatorTest extends WithDecisionTable {
         final ValidationResult validationResult = validationResults.getFirst();
         assertAll(
                 () -> assertEquals(
-                        "Rule can be merged with rule " + rule1.getId() + " as both only differ in input 'Season'. "
+                        "Rule can be merged with rule 1 as both only differ in input 'Season'. "
                                 + "Use '\"Fall\", \"Winter\"' as input entry of the merged rule",
                         validationResult.getMessage()),
                 () -> assertEquals(rule3, validationResult.getElement()),
@@ -60,8 +60,7 @@ class MergeableRulesValidatorTest extends WithDecisionTable {
 
         assertEquals(1, validationResults.size());
         assertEquals(
-                "Rule can be merged with rule " + decisionTable.getRules().iterator().next().getId()
-                        + " as both only differ in input 2. Use '<= 8, > 8' as input entry of the merged rule",
+                "Rule can be merged with rule 1 as both only differ in input 2. Use '<= 8, > 8' as input entry of the merged rule",
                 validationResults.getFirst().getMessage());
     }
 

@@ -46,7 +46,7 @@ class ShadowedRuleValidatorTest extends WithDecisionTable {
         assertEquals(1, validationResults.size());
         final ValidationResult validationResult = validationResults.getFirst();
         assertAll(
-                () -> assertEquals("Rule is shadowed by rule " + catchAllRule.getId(), validationResult.getMessage()),
+                () -> assertEquals("Rule is shadowed by rule 1", validationResult.getMessage()),
                 () -> assertEquals(shadowedRule, validationResult.getElement()),
                 () -> assertEquals(Severity.ERROR, validationResult.getSeverity()));
     }

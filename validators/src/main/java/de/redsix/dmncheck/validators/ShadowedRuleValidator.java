@@ -92,7 +92,7 @@ public class ShadowedRuleValidator extends SimpleValidator<DecisionTable> {
             final List<Optional<Boolean>> subsumptionResults, final Rule rule, final Rule potentiallySubsumingRule) {
         if (subsumptionCheckIsPossible(subsumptionResults) && everythingIsSubsumed(subsumptionResults)) {
             return Stream.of(ValidationResult.init
-                    .message("Rule is shadowed by rule " + potentiallySubsumingRule.getId())
+                    .message("Rule is shadowed by rule " + Util.ruleNumber(potentiallySubsumingRule))
                     .element(rule)
                     .build());
         } else {

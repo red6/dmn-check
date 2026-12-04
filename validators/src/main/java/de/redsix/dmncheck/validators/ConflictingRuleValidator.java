@@ -2,6 +2,7 @@ package de.redsix.dmncheck.validators;
 
 import de.redsix.dmncheck.result.Severity;
 import de.redsix.dmncheck.result.ValidationResult;
+import de.redsix.dmncheck.util.Util;
 import de.redsix.dmncheck.validators.core.SimpleValidator;
 import de.redsix.dmncheck.validators.core.ValidationContext;
 import java.util.Comparator;
@@ -46,7 +47,7 @@ public class ConflictingRuleValidator extends SimpleValidator<DecisionTable> {
                 .filter(rules -> rules.size() > 1)
                 .map(rules -> ValidationResult.init
                         .message("Rule is conflicting with rules "
-                                + rules.stream().skip(1).map(Rule::getId).toList())
+                                + rules.stream().skip(1).map(Util::ruleNumber).toList())
                         .severity(
                                 EnumSet.of(HitPolicy.COLLECT, HitPolicy.RULE_ORDER)
                                                 .contains(decisionTable.getHitPolicy())

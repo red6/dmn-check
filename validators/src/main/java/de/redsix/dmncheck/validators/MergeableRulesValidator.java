@@ -7,6 +7,7 @@ import de.redsix.dmncheck.result.Severity;
 import de.redsix.dmncheck.result.ValidationResult;
 import de.redsix.dmncheck.util.Expression;
 import de.redsix.dmncheck.util.TopLevelExpressionLanguage;
+import de.redsix.dmncheck.util.Util;
 import de.redsix.dmncheck.validators.core.SimpleValidator;
 import de.redsix.dmncheck.validators.core.ValidationContext;
 import java.util.ArrayList;
@@ -101,7 +102,7 @@ public class MergeableRulesValidator extends SimpleValidator<DecisionTable> {
         }
 
         return Optional.of(ValidationResult.init
-                .message("Rule can be merged with rule " + rule.getId() + " as both only differ in input "
+                .message("Rule can be merged with rule " + Util.ruleNumber(rule) + " as both only differ in input "
                         + columnName(inputs.get(column), column) + ". Use '" + text(entry) + ", " + text(otherEntry)
                         + "' as input entry of the merged rule")
                 .severity(Severity.WARNING)

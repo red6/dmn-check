@@ -68,7 +68,7 @@ public class OverlappingRuleValidator extends SimpleValidator<DecisionTable> {
                         validationResultElementStep -> Stream.<ValidationResult>empty(),
                         overlapResults -> overlapResults.stream().allMatch(result -> result.orElse(false))
                                 ? Stream.of(ValidationResult.init
-                                        .message("Rule overlaps with rule " + otherRule.getId()
+                                        .message("Rule overlaps with rule " + Util.ruleNumber(otherRule)
                                                 + ", but hit policy UNIQUE requires disjoint rules")
                                         .element(rule)
                                         .build())

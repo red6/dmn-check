@@ -61,7 +61,7 @@ class ConflictingRuleValidatorTest extends WithDecisionTable {
         final ValidationResult validationResult = validationResults.getFirst();
         assertAll(
                 () -> assertEquals(
-                        "Rule is conflicting with rules [" + rule2.getId() + "]", validationResult.getMessage()),
+                        "Rule is conflicting with rules [2]", validationResult.getMessage()),
                 () -> assertEquals(rule1, validationResult.getElement()),
                 () -> assertEquals(Severity.valueOf(severity), validationResult.getSeverity()));
     }

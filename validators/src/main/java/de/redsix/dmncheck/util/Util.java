@@ -1,12 +1,15 @@
 package de.redsix.dmncheck.util;
 
 import java.util.Iterator;
+import java.util.List;
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
+import org.operaton.bpm.model.dmn.instance.DecisionTable;
+import org.operaton.bpm.model.dmn.instance.Rule;
 
 public final class Util {
 
@@ -93,5 +96,13 @@ public final class Util {
         return (a.isParallel() || b.isParallel() || c.isParallel())
                 ? StreamSupport.stream(split, true)
                 : StreamSupport.stream(split, false);
+    }
+
+    /** Returns the number of the rule in its decision table, as shown by modelers like the Camunda Modeler. */
+    public static int ruleNumber(final Rule rule) {
+        if (rule.getParentElement() instanceof final DecisionTable decisionTable) {
+            return List.copyOf(decisionTable.getRules()).indexOf(rule) + 1;
+        }
+        throw new IllegalArgumentException("Rule " + rule.getId() + " is not part of a decision table");
     }
 }
