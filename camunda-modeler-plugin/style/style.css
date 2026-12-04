@@ -26,11 +26,20 @@
 }
 
 .message-box {
-    font-size: 1.5em;
     position: absolute;
     bottom: 20px;
     left: 20px;
+    max-width: 60%;
+    max-height: 30%;
+    overflow-y: auto;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     color: white;
+    cursor: pointer;
+}
+
+.message-box > div {
+    padding: 6px 10px;
 }
 
 .message-warning {

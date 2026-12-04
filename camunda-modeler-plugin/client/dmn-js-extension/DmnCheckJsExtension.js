@@ -5,6 +5,8 @@ function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, c
     const messages = document.createElement("div");
     messages.classList.add('message-box');
     messages.style.display = "none";
+    messages.title = "Click to dismiss until the next validation";
+    messages.addEventListener('click', () => messages.style.display = "none");
     canvas.getContainer().parentNode.appendChild(messages);
 
     // Only the response to the latest request is shown, older ones may arrive later and would be outdated
