@@ -35,6 +35,8 @@ function DmnCheckJsExtension(eventBus, elementRegistry, moddle, overlays, canvas
             // Build via DOM: messages contain text from the DMN file and must not be parsed as HTML
             const badge = document.createElement('div');
             badge.title = results.map(describe).join('\n');
+            badge.setAttribute('role', 'img');
+            badge.setAttribute('aria-label', badge.title);
             badge.className = 'badge badge-' + (results.some(result => severityOf(result) === 'error') ? 'error' : 'warning');
             if (results.length > 1) {
                 badge.dataset.count = results.length;

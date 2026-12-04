@@ -80,7 +80,15 @@ export function createMessageBox(parent) {
     messages.classList.add('message-box');
     messages.style.display = "none";
     messages.title = "Click to dismiss until the next validation";
+    messages.setAttribute('role', 'button');
+    messages.tabIndex = 0;
     messages.addEventListener('click', () => messages.style.display = "none");
+    messages.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            messages.style.display = "none";
+        }
+    });
 
     return function showMessages(items) {
         // The decision table removes foreign elements from its container whenever it renders a table
