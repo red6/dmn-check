@@ -3,7 +3,7 @@ import { createMessageBox, createValidation, reportProblems, severityOf } from '
 function DmnCheckJsExtension(eventBus, drd, elementRegistry, moddle, overlays, canvas, editorActions, selection) {
 
     const showMessages = createMessageBox(canvas.getContainer().parentNode);
-    const scheduleValidation = createValidation(moddle, () => drd._definitions, showResults);
+    const scheduleValidation = createValidation(eventBus, moddle, () => drd._definitions, showResults);
 
     eventBus.on(['import.done', 'elements.changed'], scheduleValidation);
 

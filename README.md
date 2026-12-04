@@ -119,7 +119,8 @@ documentation. Clicking a finding there selects its element in the DRD.
 
         java -jar server/target/dmn-check-server-*-jar-with-dependencies.jar
 
-   The plugin expects the server at `http://localhost:42000`.
+   The plugin expects the server at `http://localhost:42000`. While the server is not reachable, the plugin retries every
+   5 seconds, so the server can also be started after the Camunda Modeler.
 4. Open a DMN file in the Camunda Modeler. The plugin validates the diagram on opening and after every change.
 
 ## Integrated in dmnmgr

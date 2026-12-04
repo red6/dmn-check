@@ -1,13 +1,17 @@
 const SERVER_URL = 'http://localhost:42000/validate';
+const RETRY_SECONDS = 5;
 
 /**
  * Returns a function that validates the DMN file on the dmn-check server and passes the found items to onResults.
  */
-export function createValidation(moddle, getDefinitions, onResults) {
+export function createValidation(eventBus, moddle, getDefinitions, onResults) {
 
     // Only the response to the latest request is shown, older ones may arrive later and would be outdated
     let latestRequest = 0;
     let timer;
+
+    // Stops retrying after the view is closed
+    eventBus.on('diagram.destroy', () => clearTimeout(timer));
 
     function validate() {
         const definitions = getDefinitions();
@@ -34,8 +38,18 @@ export function createValidation(moddle, getDefinitions, onResults) {
             }
         }).catch(error => {
             log("Validation failed:", error);
-            if (request === latestRequest) {
-                onResults([{ message: "dmn-check validation via " + SERVER_URL + " failed (" + error.message + ")" }]);
+            if (request !== latestRequest) {
+                return;
+            }
+            const message = "dmn-check validation via " + SERVER_URL + " failed (" + error.message + ")";
+
+            // fetch fails with a TypeError if the server is not reachable, e.g. because it is not started yet
+            if (error instanceof TypeError) {
+                onResults([{ message: message + ". Retrying every " + RETRY_SECONDS + " seconds." }]);
+                clearTimeout(timer);
+                timer = setTimeout(validate, RETRY_SECONDS * 1000);
+            } else {
+                onResults([{ message }]);
             }
         });
     }

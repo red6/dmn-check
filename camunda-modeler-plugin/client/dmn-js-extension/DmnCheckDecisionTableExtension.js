@@ -13,7 +13,8 @@ function DmnCheckDecisionTableExtension(eventBus, sheet, moddle, renderer, edito
 
     const showMessages = createMessageBox(container);
     // The table has no root while it is cleared to show another decision
-    const scheduleValidation = createValidation(moddle, () => sheet.getRoot() && getDecision().$parent, showResults);
+    const scheduleValidation = createValidation(
+        eventBus, moddle, () => sheet.getRoot() && getDecision().$parent, showResults);
 
     // Results per rule and column id
     let findings = {};
